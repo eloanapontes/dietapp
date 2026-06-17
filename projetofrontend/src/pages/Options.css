@@ -1,0 +1,290 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap");
+
+/* Container lateral principal para opções + formulário lateral */
+.options-lateral-container {
+  min-height: 100vh;
+  min-width: 100vw;
+  background: #000;
+  display: flex;
+  flex-direction: row;
+  align-items: center; /* Centraliza verticalmente por padrão */
+  justify-content: center; /* Centraliza horizontalmente por padrão */
+  transition: all 0.5s;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+/* Quando o painel lateral estiver aberto, reorganiza o layout */
+.options-lateral-container:has(.side-content) {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 40px;
+  gap: 30px;
+}
+
+.options-box-row {
+  display: flex;
+  flex-direction: row;
+  background: #111;
+  border-radius: 22px;
+  border: 2.5px solid #c20a6f;
+  box-shadow: 0 4px 24px rgba(194, 10, 111, 0.4);
+  padding: 2.5rem 2rem;
+  max-width: 750px;
+  width: 100%;
+  align-items: center;
+  gap: 2.5rem;
+  transition: transform 0.5s cubic-bezier(0.4, 2, 0.6, 1), opacity 0.5s;
+  z-index: 1;
+}
+
+/* Efeito quando minimizado */
+.options-box-row.minimize {
+  transform: scale(0.7) translateX(-30px);
+  opacity: 0.7;
+  box-shadow: 0 4px 24px rgba(194, 10, 111, 0.2);
+}
+
+.profile-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 220px;
+}
+
+.user-avatar {
+  width: 110px;
+  height: 110px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  box-shadow: 0 0 25px 1px #c20a6f;
+  border-radius: 50%;
+  transition: all 0.5s;
+  overflow: hidden;
+  animation: pulse 3s infinite alternate;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 25px 1px #c20a6f;
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 35px 5px #c20a6f;
+    transform: scale(1.05);
+  }
+}
+
+.user-avatar svg {
+  transition: all 0.3s;
+}
+
+.user-avatar:hover svg {
+  transform: scale(1.1);
+}
+
+.profile-button {
+  background: #c20a6f;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0.6em 2em;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+}
+
+.profile-button:hover {
+  background: #fff;
+  color: #c20a6f;
+  transform: translateY(-3px);
+}
+
+.options-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.options-title {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px #c20a6f;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  width: 100%;
+  max-width: 350px;
+}
+
+.option-button {
+  background: #c20a6f;
+  color: #fff;
+  border: 2px solid #c20a6f;
+  border-radius: 18px;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.option-button:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: all 0.4s;
+}
+
+.option-button:hover:before {
+  left: 100%;
+}
+
+.option-button:hover,
+.option-button:focus {
+  background: #fff;
+  color: #c20a6f;
+  border: 2px solid #c20a6f;
+  outline: none;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(194, 10, 111, 0.4);
+}
+
+/* Painel lateral do formulário */
+.side-content {
+  background: #181818;
+  border-radius: 22px;
+  border: 2.5px solid #c20a6f;
+  box-shadow: 0 4px 24px rgba(194, 10, 111, 0.4);
+  min-width: 400px;
+  min-height: 500px;
+  max-height: 90vh;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  z-index: 2;
+  animation: sideIn 0.5s;
+  overflow-y: auto;
+}
+
+@keyframes sideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.back-button {
+  background: #c20a6f;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 0.5em 1.5em;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: flex-start;
+}
+
+.back-button:hover {
+  background: #fff;
+  color: #c20a6f;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(194, 10, 111, 0.3);
+}
+
+.side-component-content {
+  color: #fff;
+  height: 100%;
+}
+
+.side-component-content h2 {
+  color: #c20a6f;
+  margin-bottom: 1rem;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .options-lateral-container,
+  .options-lateral-container:has(.side-content) {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 20px;
+  }
+
+  .side-content {
+    margin-top: 2rem;
+    min-width: unset;
+    width: 95%;
+    align-self: center;
+  }
+
+  .options-box-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 0.5rem;
+    max-width: 98%;
+    align-self: center;
+  }
+
+  .options-box-row.minimize {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+
+  .options-area {
+    width: 100%;
+  }
+
+  .button-container {
+    width: 95%;
+    max-width: 340px;
+  }
+
+  .profile-area {
+    min-width: 0;
+  }
+
+  .user-avatar {
+    width: 80px;
+    height: 80px;
+  }
+}

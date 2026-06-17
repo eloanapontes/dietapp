@@ -1,0 +1,7 @@
+.env
+nginx/certs/
+*.local
+backend/node_modules/
+backend/dist/
+projetofrontend/node_modules/
+projetofrontend/dist/
