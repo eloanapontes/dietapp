@@ -1,72 +1,68 @@
 # Frontend
 
-Aplicação React + Vite usada na entrega da rubrica.
+Aplicação React + TypeScript + Vite usada no projeto Dieta na Mão / Web Diet.
+
+## Visão geral
+
+O frontend concentra a experiência do usuário para:
+
+- autenticação com login e cadastro
+- acesso ao painel principal após autenticação
+- visualização e edição de perfil
+- criação de dietas e seleção de alimentos
+- consulta ao histórico de dietas
+
+## Tecnologias
+
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Axios
+- Playwright para testes end-to-end
+- Husky para automação de hooks
 
 ## Scripts
 
-- `npm run dev`
-- `npm run build`
-- `npm run lint`
-- `npm run test:e2e`
+Dentro da pasta `projetofrontend`, use:
+
+- `npm run dev` para iniciar o ambiente de desenvolvimento
+- `npm run build` para gerar a versão de produção
+- `npm run lint` para verificar o código com ESLint
+- `npm run preview` para pré-visualizar a build
+- `npm run test:e2e` para executar os testes de navegador
+- `npm run test:e2e:ui` para abrir a execução do Playwright em modo visual
 
 ## Configuração
 
-- Crie um arquivo `.env` com `VITE_API_URL=/api`.
-- Em ambiente com Nginx, o frontend consome a API pelo mesmo host.
+Crie um arquivo `.env` local na pasta `projetofrontend` usando o arquivo `.env.example` como base.
+
+Exemplo esperado:
+
+```env
+VITE_API_URL=/api
+```
+
+Em ambiente com Nginx, o frontend consome a API pelo mesmo host, então não precisa apontar para `localhost:3001` no código.
 
 ## Testes
 
-Os testes de navegador estão em `tests/` com Playwright.# React + TypeScript + Vite
+Os testes de navegador ficam em [tests](tests) e foram preparados com Playwright.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Hoje o projeto tem um smoke test básico para validar carregamento inicial e navegação principal. A estrutura está pronta para ampliar os cenários de login, cadastro e fluxos completos de interface.
 
-Currently, two official plugins are available:
+## Hooks e automação
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+O projeto possui Husky configurado no repositório raiz para apoiar validações antes de commit e push.
 
-## Expanding the ESLint configuration
+## Entrega
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Este frontend foi organizado para trabalhar com:
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-});
-```
+- `docker-compose.yml` na raiz do projeto
+- Nginx com HTTPS e redirecionamento
+- rede isolada para comunicação interna com a API
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Observação
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    "react-x": reactX,
-    "react-dom": reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs["recommended-typescript"].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-});
-```
+Este README foi mantido enxuto para servir como guia de execução e testes do frontend, sem repetir documentação já presente na raiz do projeto.
