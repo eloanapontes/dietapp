@@ -113,7 +113,7 @@ export const UsuarioController = {
   async updatePerfil(req: Request, res: Response) {
     try {
       const userId = req.userId;
-      const { nome, email } = req.body;
+      const { nome } = req.body;
 
       const usuario = await Usuario.findByPk(userId);
 
@@ -121,7 +121,7 @@ export const UsuarioController = {
         return res.status(404).json({ message: "Usuario nao encontrado" });
       }
 
-      await usuario.update({ nome, email });
+      await usuario.update({ nome });
 
       return res.json({ message: "Perfil atualizado com sucesso" });
     } catch (error) {

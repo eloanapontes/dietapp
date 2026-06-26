@@ -39,6 +39,7 @@ const Profile: React.FC = () => {
     }
   };
 
+  
   const handleUpdate = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -56,6 +57,7 @@ const Profile: React.FC = () => {
       alert("Erro ao atualizar perfil");
     }
   };
+  
 
   if (loading) return <div>Carregando...</div>;
   if (error) return <div className="error-message">{error}</div>;
@@ -117,5 +119,6 @@ const Profile: React.FC = () => {
     </div>
   );
 };
+
 
 export default Profile; // Alterado para Profile

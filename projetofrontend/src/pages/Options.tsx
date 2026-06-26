@@ -29,7 +29,22 @@ const Options: React.FC = () => {
     setSideComponent(null);
     setMinimized(false);
   };
+  const handleLogout = () => {
+  localStorage.removeItem("@app:token");
+  localStorage.removeItem("@app:user");
+  window.location.href = "/";
+};
+<div className="user-profile">
+  <div className="profile-image"></div>
+  <button className="profile-link" onClick={() => navigate('/profile')}>
+    Perfil
+  </button>
 
+  {/* BOTÃO DE SAIR */}
+  <button className="logout-sidebar-button" onClick={handleLogout}>
+    Sair
+  </button>
+</div>
   const renderSideComponent = () => {
     switch (sideComponent) {
       case "new":

@@ -28,7 +28,7 @@ export class Dieta extends Model {
 
   @ForeignKey(() => Usuario)
   @Column({
-    type: DataType.INTEGER.UNSIGNED,
+    type: DataType.INTEGER,
     allowNull: false
   })
   usuarioId!: number;

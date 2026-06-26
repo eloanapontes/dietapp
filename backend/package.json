@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "start": "ts-node src/index.ts",
+    "db:sync": "ts-node src/sync.ts",
+    "db:seed": "ts-node src/seed.ts",
     "test": "jest"
   },
   "devDependencies": {
